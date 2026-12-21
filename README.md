@@ -10,13 +10,14 @@ Paquet **Microsoft Intune (app Win32)** qui pousse une configuration de tunnel V
 
 Le paquet **n'installe pas FortiClient**. Il ne pousse que la définition du tunnel.
 
-## Contenu du repo (v2)
+## Contenu du repo (v3)
 
 ```
 .
 ├── README.md                <- cette présentation
 ├── CHANGELOG.md             <- détail et analyse des modifications, version par version
-├── DOCUMENTATION.md         <- guide complet : ce que le script modifie, valeurs à renseigner, étapes, codes de sortie
+├── DOCUMENTATION.md         <- guide complet : ce que le script modifie, valeurs à renseigner, étapes,
+│                               codes de sortie, liens de référence Microsoft et Fortinet
 ├── Paquet/                  <- ce dossier devient le .intunewin
 │   ├── Install.ps1
 │   ├── Uninstall.ps1
@@ -26,7 +27,7 @@ Le paquet **n'installe pas FortiClient**. Il ne pousse que la définition du tun
 
 ## Démarrage rapide
 
-1. Lis **[DOCUMENTATION.md](DOCUMENTATION.md)** : c'est le guide d'utilisation complet du paquet.
+1. Lis **[DOCUMENTATION.md](DOCUMENTATION.md)** : c'est le guide d'utilisation complet du paquet. Sa dernière section, « Liens de référence », renvoie vers la documentation officielle Microsoft et Fortinet de chaque étape.
 2. Renseigne les 3 valeurs en tête des scripts : `$TunnelName` (dans Install, Uninstall et Detect), `$OldSslName` (dans Install), `$ConfigVersion` (dans Install et Detect).
 3. Remplace le modèle `Paquet/FCT-IPsec.reg` par l'export regedit du tunnel fait sur le poste de référence.
 4. Teste en local en SYSTEM et en PowerShell 32 bits, comme le fait l'agent Intune, puis vérifie la connexion SAML sur 2 ou 3 autres postes.
@@ -40,6 +41,7 @@ Chaque version correspond à une itération de travail avec Claude. Elle est pub
 |---|---|---|
 | `v1` | Version initiale : deux méthodes (registre, FCConfig) | [fichiers](https://github.com/iron-lungs/FortiClientVPN-Intune/tree/v1) |
 | `v2` | Réécriture : un seul paquet (registre), garde-fous, FCConfig retiré | [modifications v1 → v2](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v2) |
+| `v3` | Documentation : liens de référence Microsoft et Fortinet (scripts inchangés) | [modifications v2 → v3](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v2...v3) |
 
 Le détail et l'analyse de chaque version sont dans [CHANGELOG.md](CHANGELOG.md).
 

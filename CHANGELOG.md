@@ -4,6 +4,33 @@ Chaque version est publiée telle qu'elle est sortie de l'itération de travail 
 
 ---
 
+## v3 : liens de référence dans la documentation
+
+Version purement documentaire : les scripts (`Paquet/` et `Detect.ps1`) sont strictement identiques à la v2.
+
+### Ajouté
+- Dans `DOCUMENTATION.md`, une section **« Liens de référence (documentation officielle Microsoft et Fortinet) »** : 25 liens classés dans l'ordre du projet, chacun avec la raison de sa présence et ce qu'il permet de vérifier dans le paquet.
+  1. **Comprendre ce qu'on déploie (Fortinet)** : FortiClient VPN gratuit, licences gratuites et EMS, méthode officielle de déploiement sur des postes non gérés, celle que ce paquet automatise.
+  2. **Configuration côté FortiGate** : SAML sur IPsec dialup, qui justifie le prérequis FortiClient ≥ 7.2.4 en IKEv2, exemple pas à pas avec Entra ID, migration SSL VPN → IPsec (FortiOS 7.6) et configuration de base recommandée.
+  3. **Intune et les apps Win32, pour un novice** : présentation, parcours complet d'une app Win32, Intune Management Extension.
+  4. **Créer et configurer l'app Win32** : préparation du `.intunewin`, ajout de l'app (configuration requise, règles de détection), affectations, remplacement (supersedence).
+  5. **Vérifier et dépanner** : journaux de l'IME, analyse d'un échec, collecte de diagnostics à distance, PsExec.
+  6. **Lignes techniques du script** : redirections WOW64 du système de fichiers et du registre, `reg import`, `RegistryKey.OpenBaseKey`.
+
+### Modifié
+- Rien dans le code. Le contenu existant de la documentation (v2) est conservé à l'identique, la section est ajoutée à la fin.
+
+### Analyse
+- ✅ **Les 25 liens répondent (HTTP 200), contrôle du 21/12/2026.** Plusieurs sont redirigés, mais tous arrivent sur la bonne page :
+  - les pages Intune en `learn.microsoft.com/mem/intune/apps/...` ont été déplacées vers `.../intune/app-management/deployment/...`. Les ancres `#step-3-requirements` et `#step-4-detection-rules` existent toujours sur la nouvelle page ;
+  - côté Fortinet Community, trois articles ont changé d'adresse : licences, configuration de base de la migration, et SAML Entra ID, qui passe de l'ancienne URL `t5/.../ta-p/307457` au nouvel article 164015.
+- ✅ La page Fortinet sur les licences confirme toujours que **7.4.3 est la dernière version gratuite** (pas d'agent VPN gratuit en 7.4.4) et que **SAML sur IKEv2** est pris en charge par l'agent gratuit.
+- ℹ️ Nouveauté sur cette même page : **FortiClient Standalone v7.4.7** (mai 2026), une version **payante** qui fonctionne **sans EMS**. C'est une piste à garder en tête si le client gratuit, bloqué en 7.4.3, devient un problème.
+- ℹ️ Les liens réintroduisent indirectement deux avertissements retirés en v2 (versions gratuites, absence de gestion centralisée), mais pas celui sur les secrets présents dans le `.intunewin`.
+- ℹ️ La documentation renvoie à « l'étape 2 de ce README » ou aux « étapes 3 et 4 du README » : dans ce repo, ce README est `DOCUMENTATION.md`.
+
+---
+
 ## v2 : réécriture en un seul paquet, avec garde-fous
 
 Simplification complète : une seule méthode (import registre), des scripts beaucoup plus courts, et des garde-fous qui bloquent tout avant la moindre modification si un paramètre ou le `.reg` est suspect.
