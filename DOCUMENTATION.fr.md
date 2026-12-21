@@ -2,12 +2,12 @@
 
 ```
 FortiClientVPN-Intune/
-├── Paquet/              <- ce dossier devient le .intunewin
+├── Package/             <- ce dossier devient le .intunewin
 │   ├── Install.ps1
 │   ├── Uninstall.ps1
 │   └── FCT-IPsec.reg    <- MODÈLE : à remplacer par ton export
 ├── Detect.ps1           <- chargé à part dans Intune (règle de détection)
-└── POINTS-ATTENTION.md  <- à lire avant le test : pièges connus et vérifications
+└── PITFALLS.fr.md       <- à lire avant le test : pièges connus et vérifications
 ```
 
 ## Ce que le script modifie, et rien d'autre
@@ -34,13 +34,13 @@ Dans les deux cas, le script s'arrête avant d'avoir rien modifié.
 
 ## Étapes
 
-1. **Export** : sur le poste de référence, dans regedit, clic droit sur `HKLM\SOFTWARE\Fortinet\FortiClient\IPSec\Tunnels\<NomDuTunnel>` > Exporter. Le fichier remplace `Paquet\FCT-IPsec.reg`.
+1. **Export** : sur le poste de référence, dans regedit, clic droit sur `HKLM\SOFTWARE\Fortinet\FortiClient\IPSec\Tunnels\<NomDuTunnel>` > Exporter. Le fichier remplace `Package\FCT-IPsec.reg`.
 2. **Test local** en SYSTEM et en 32 bits, comme l'agent Intune (PsExec de Sysinternals) :
    ```bat
-   psexec -s -i C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File C:\Temp\Paquet\Install.ps1
+   psexec -s -i C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File C:\Temp\Package\Install.ps1
    ```
    Lis le log `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\FortiClientVPN-Config.log`, puis vérifie la connexion SAML **sur 2 ou 3 postes autres que le poste de référence**. C'est ce test qui dit si la PSK exportée fonctionne ailleurs.
-3. **Paquet** : `IntuneWinAppUtil.exe -c .\Paquet -s Install.ps1 -o .\out -q`
+3. **Paquet** : `IntuneWinAppUtil.exe -c .\Package -s Install.ps1 -o .\out -q`
 4. **App Win32 dans Intune**
    - Installation : `powershell.exe -ExecutionPolicy Bypass -NoProfile -File .\Install.ps1`
    - Désinstallation : `powershell.exe -ExecutionPolicy Bypass -NoProfile -File .\Uninstall.ps1`
@@ -108,7 +108,7 @@ Classés dans l'ordre du projet. Pour chaque lien, la raison de sa présence et 
 ### 4. Créer et configurer l'app Win32 (étapes 3 et 4 du README)
 
 - **[Prepare Win32 app content for upload](https://learn.microsoft.com/mem/intune/apps/apps-win32-prepare)** et **[Microsoft Win32 Content Prep Tool (GitHub Microsoft)](https://github.com/Microsoft/Microsoft-Win32-Content-Prep-Tool)**
-  Pourquoi : comment transformer le dossier `Paquet\` en fichier `.intunewin` avec `IntuneWinAppUtil.exe`, et la signification des options `-c`, `-s`, `-o` et `-q`.
+  Pourquoi : comment transformer le dossier `Package\` en fichier `.intunewin` avec `IntuneWinAppUtil.exe`, et la signification des options `-c`, `-s`, `-o` et `-q`.
 
 - **[Add, assign and monitor a Win32 app](https://learn.microsoft.com/mem/intune/apps/apps-win32-add)**
   Pourquoi : **la page principale pour vérifier chaque champ** de l'étape 4 : commandes d'installation et de désinstallation, comportement « Système », codes de retour. Deux sections en particulier :

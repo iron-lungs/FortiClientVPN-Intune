@@ -14,12 +14,12 @@ Le paquet **n'installe pas FortiClient**. Il ne pousse que la définition du tun
 
 ```
 .
-├── README.md                <- cette présentation
-├── CHANGELOG.md             <- détail et analyse des modifications, version par version
-├── DOCUMENTATION.md         <- guide complet : ce que le script modifie, valeurs à renseigner, étapes,
+├── README.fr.md             <- cette présentation
+├── CHANGELOG.fr.md          <- détail et analyse des modifications, version par version
+├── DOCUMENTATION.fr.md      <- guide complet : ce que le script modifie, valeurs à renseigner, étapes,
 │                               codes de sortie, liens de référence Microsoft et Fortinet
-├── POINTS-ATTENTION.md      <- à lire avant le test : 12 pièges connus, symptômes et vérifications
-├── Paquet/                  <- ce dossier devient le .intunewin
+├── PITFALLS.fr.md           <- à lire avant le test : 12 pièges connus, symptômes et vérifications
+├── Package/                 <- ce dossier devient le .intunewin
 │   ├── Install.ps1
 │   ├── Uninstall.ps1
 │   └── FCT-IPsec.reg        <- MODÈLE : à remplacer par ton export
@@ -28,11 +28,11 @@ Le paquet **n'installe pas FortiClient**. Il ne pousse que la définition du tun
 
 ## Démarrage rapide
 
-1. Lis **[DOCUMENTATION.md](DOCUMENTATION.md)** : c'est le guide d'utilisation complet du paquet. Sa dernière section, « Liens de référence », renvoie vers la documentation officielle Microsoft et Fortinet de chaque étape.
+1. Lis **[DOCUMENTATION.fr.md](DOCUMENTATION.fr.md)** : c'est le guide d'utilisation complet du paquet. Sa dernière section, « Liens de référence », renvoie vers la documentation officielle Microsoft et Fortinet de chaque étape.
 2. Renseigne les 3 valeurs en tête des scripts : `$TunnelName` (dans Install, Uninstall et Detect), `$OldSslName` (dans Install), `$ConfigVersion` (dans Install et Detect).
-3. Remplace le modèle `Paquet/FCT-IPsec.reg` par l'export regedit du tunnel fait sur le poste de référence.
-4. Lis **[POINTS-ATTENTION.md](POINTS-ATTENTION.md)**, puis teste en local en SYSTEM et en PowerShell 32 bits, comme le fait l'agent Intune. Vérifie ensuite la connexion SAML sur 2 ou 3 autres postes.
-5. Crée le `.intunewin` à partir de `Paquet/` avec `IntuneWinAppUtil.exe`, puis l'app Win32 dans Intune, affectée en **Obligatoire** à un groupe d'appareils pilote.
+3. Remplace le modèle `Package/FCT-IPsec.reg` par l'export regedit du tunnel fait sur le poste de référence.
+4. Lis **[PITFALLS.fr.md](PITFALLS.fr.md)**, puis teste en local en SYSTEM et en PowerShell 32 bits, comme le fait l'agent Intune. Vérifie ensuite la connexion SAML sur 2 ou 3 autres postes.
+5. Crée le `.intunewin` à partir de `Package/` avec `IntuneWinAppUtil.exe`, puis l'app Win32 dans Intune, affectée en **Obligatoire** à un groupe d'appareils pilote.
 
 ## Historique des versions
 
@@ -47,7 +47,7 @@ Chaque version correspond à une itération de travail avec Claude. Elle est pub
 
 Évolution complète, de la première à la dernière version : [v1 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v4).
 
-Le détail et l'analyse de chaque version sont dans [CHANGELOG.md](CHANGELOG.md).
+Le détail et l'analyse de chaque version sont dans [CHANGELOG.fr.md](CHANGELOG.fr.md).
 
 > **Deux notions de « version » à ne pas confondre**
 > - **Tag `vN` du repo** : l'itération du paquet (scripts et documentation).

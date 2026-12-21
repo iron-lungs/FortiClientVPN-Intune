@@ -32,7 +32,7 @@ La redirection est **silencieuse** : Windows ne signale ni erreur ni avertisseme
 ### Comment vérifier
 Teste en **SYSTEM** (le compte utilisé par Intune) et en **PowerShell 32 bits** (comme l'IME) :
 ```bat
-psexec -s -i C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File C:\Temp\Paquet\Install.ps1
+psexec -s -i C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File C:\Temp\Package\Install.ps1
 ```
 > Les noms sont trompeurs : `SysWOW64` contient les programmes **32 bits** et `System32` contient les **64 bits**.
 
