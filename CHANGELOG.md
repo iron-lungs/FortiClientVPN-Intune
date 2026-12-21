@@ -12,6 +12,7 @@ File and folder names in each entry are those of the time:
 
 | Version | Summary |
 |---|---|
+| [v8] | Public repository: README "Security" section updated (scripts unchanged) |
 | [v7] | Repository structure: a single technical guide in `docs/`, MIT license (scripts unchanged) |
 | [v6] | English only: French documents removed (scripts unchanged) |
 | [v5] | English version: bilingual documents, scripts commented in English (logic unchanged), files renamed |
@@ -21,6 +22,21 @@ File and folder names in each entry are those of the time:
 | [v1] | Initial version: two methods (registry, FCConfig) |
 
 Each version links to its changes on GitHub (v1: to its files). Full evolution of the package, from the first version to the final one: [v1 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v4) (in French).
+
+---
+
+## [v8]: Public repository
+
+Documentation-only version: the scripts (`Package/` and `Detect.ps1`) are strictly identical to v7. The repository becomes public.
+
+### Changed
+- README, "Security" section: the "Private repository" line is replaced by the rule for a public repository. Anything committed is visible to everyone, history included, so the real export and the `.intunewin` packages stay in a private location.
+- README: the current version is now v8.
+
+### Analysis
+- ✅ No need to redeploy a v7 package already in place: the package does not change, and neither does `$ConfigVersion`.
+- ✅ History checked before going public, on 2026-12-21: every version contains only the `.reg` template, never a real export, a PSK or a `.intunewin`. The commits carry a GitHub no-reply e-mail address.
+- ℹ️ The v7 remark "it remains private" no longer applies: the MIT license now covers the published content.
 
 ---
 
@@ -230,6 +246,7 @@ First version of the package: deploying the IPsec SAML tunnel configuration of t
 - **Method B**: postponing the import when the VPN is connected relies on the "Up" state of a `*Fortinet*` adapter. The documentation rightly asks to validate this behavior on a test machine, otherwise Intune retries endlessly.
 - **Method A**: the old SSL profile is deleted *before* checking that the tunnel is present after the import. Method B does the opposite, which is safer. The risk remains low, as a successful `reg import` creates the key.
 
+[v8]: https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v7...v8
 [v7]: https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v6...v7
 [v6]: https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v5...v6
 [v5]: https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v4...v5

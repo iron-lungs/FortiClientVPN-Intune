@@ -45,7 +45,7 @@ The package **does not install FortiClient**. It only pushes the tunnel definiti
 
 ## Versions
 
-Current version: **v7**. Each version matches one work iteration with Claude, published in one commit and marked with a git tag (`v1` to `v7`). The [CHANGELOG](CHANGELOG.md) details and analyzes each version, with a link to its exact changes. Versions v1 to v4 are in French: the English version starts at v5.
+Current version: **v8**. Each version matches one work iteration with Claude, published in one commit and marked with a git tag (`v1` to `v8`). The [CHANGELOG](CHANGELOG.md) details and analyzes each version, with a link to its exact changes. Versions v1 to v4 are in French: the English version starts at v5.
 
 A tag `vN` is the version of the package, not that of the VPN configuration deployed on the devices (`$ConfigVersion`): see [Changing the config later](docs/technical-guide.md#changing-the-config-later).
 
@@ -53,7 +53,7 @@ A tag `vN` is the version of the package, not that of the VPN configuration depl
 
 - **Never** commit the real `FCT-IPsec.reg` export: it contains the tunnel's PSK, encrypted. The repository only contains the template.
 - **Never** commit a `.intunewin` package: it embeds the real export. `*.intunewin` files and the `out/` folder are excluded by `.gitignore`.
-- **Private** repository.
+- **Public** repository: anything committed is visible to everyone, history included. Keep your real export and your `.intunewin` packages in a private location.
 
 ## License
 
