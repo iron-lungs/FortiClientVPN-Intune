@@ -10,53 +10,53 @@ A **Microsoft Intune (Win32 app)** package that pushes a **standardized** VPN tu
 
 The package **does not install FortiClient**. It only pushes the tunnel definition.
 
-## Repository contents (v6)
+## Requirements
+
+- Windows devices joined to Entra ID and enrolled in Intune.
+- The **free FortiClient VPN 7.2.4 or later**, already installed on the devices: SAML over IPsec requires at least 7.2.4, with IKEv2. The latest free version is **7.4.3**.
+- On the FortiGate, a dialup IPsec tunnel (IKEv2) with SAML authentication (Microsoft Entra ID).
+- A reference machine where the tunnel is configured and tested, to export it.
+- `IntuneWinAppUtil.exe` (Microsoft Win32 Content Prep Tool) to build the package, and Sysinternals PsExec for the local test.
+
+## Repository structure
 
 ```
 .
-├── README.md                <- this overview
-├── CHANGELOG.md             <- details and analysis of the changes, version by version
-├── DOCUMENTATION.md         <- full guide: what the script changes, values to set, steps,
-│                               exit codes, Microsoft and Fortinet reference links
-├── PITFALLS.md              <- read before testing: 12 known pitfalls, symptoms and checks
-├── Package/                 <- this folder becomes the .intunewin
+├── README.md                 <- this overview
+├── CHANGELOG.md              <- every version: changes, analysis, link to the diff
+├── LICENSE                   <- MIT license
+├── docs/
+│   └── technical-guide.md    <- full guide: what the script changes, values to set, steps,
+│                                exit codes, known pitfalls, reference links
+├── Package/                  <- this folder becomes the .intunewin
 │   ├── Install.ps1
 │   ├── Uninstall.ps1
-│   └── FCT-IPsec.reg        <- TEMPLATE: replace it with your export
-└── Detect.ps1               <- detection script, uploaded separately in Intune
+│   └── FCT-IPsec.reg         <- TEMPLATE: replace it with your export
+└── Detect.ps1                <- detection script, uploaded separately in Intune
 ```
 
 ## Quick start
 
-1. Read **[DOCUMENTATION.md](DOCUMENTATION.md)**: it is the package's full user guide. Its last section, "Reference links", points to the official Microsoft and Fortinet documentation for each step.
-2. Set the 3 values at the top of the scripts: `$TunnelName` (in Install, Uninstall and Detect), `$OldSslName` (in Install), `$ConfigVersion` (in Install and Detect).
+1. Read the **[technical guide](docs/technical-guide.md)**: it is the package's full user guide. Its last section, "Reference links", points to the official Microsoft and Fortinet documentation for each step.
+2. Set the [3 values](docs/technical-guide.md#the-3-values-to-set) at the top of the scripts: `$TunnelName` (in Install, Uninstall and Detect), `$OldSslName` (in Install), `$ConfigVersion` (in Install and Detect).
 3. Replace the `Package/FCT-IPsec.reg` template with the regedit export of the tunnel made on the reference machine.
-4. Read **[PITFALLS.md](PITFALLS.md)**, then test locally as SYSTEM and in 32-bit PowerShell, as the Intune agent does. Then check the SAML connection on 2 or 3 other machines.
+4. Read the [known pitfalls](docs/technical-guide.md#known-pitfalls), then test locally as SYSTEM and in 32-bit PowerShell, as the Intune agent does. Then check the SAML connection on 2 or 3 other machines.
 5. Build the `.intunewin` from `Package/` with `IntuneWinAppUtil.exe`, then create the Win32 app in Intune, assigned as **Required** to a pilot device group.
 
-## Version history
+## Versions
 
-Each version matches one work iteration with Claude. It is published in one commit and marked with a git tag, so you can read on GitHub the exact changes from one version to the next.
+Current version: **v7**. Each version matches one work iteration with Claude, published in one commit and marked with a git tag (`v1` to `v7`). The [CHANGELOG](CHANGELOG.md) details and analyzes each version, with a link to its exact changes. Versions v1 to v4 are in French: the English version starts at v5.
 
-| Tag | Summary | View |
-|---|---|---|
-| `v1` | Initial version: two methods (registry, FCConfig) | [files](https://github.com/iron-lungs/FortiClientVPN-Intune/tree/v1) |
-| `v2` | Rewrite: a single package (registry), safeguards, FCConfig removed | [changes v1 → v2](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v2) |
-| `v3` | Documentation: Microsoft and Fortinet reference links (scripts unchanged) | [changes v2 → v3](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v2...v3) |
-| `v4` | **Final version**: added POINTS-ATTENTION.md (now PITFALLS), 12 known pitfalls (scripts unchanged) | [changes v3 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v3...v4) |
-| `v5` | English version: bilingual documents, scripts commented in English (logic unchanged), files renamed | [changes v4 → v5](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v4...v5) |
-| `v6` | English only: French documents removed (scripts unchanged) | [changes v5 → v6](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v5...v6) |
-
-Full evolution of the package, from the first version to the final one: [v1 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v4) (in French: the English version starts at v5).
-
-The details and analysis of each version are in [CHANGELOG.md](CHANGELOG.md).
-
-> **Two notions of "version" not to be confused**
-> - **Repository tag `vN`**: the iteration of the package (scripts and documentation).
-> - **`$ConfigVersion` in the scripts**: the version of the *VPN configuration* deployed on the devices, read by the Intune detection. You change it when you publish a new export of the tunnel.
+A tag `vN` is the version of the package, not that of the VPN configuration deployed on the devices (`$ConfigVersion`): see [Changing the config later](docs/technical-guide.md#changing-the-config-later).
 
 ## Security
 
 - **Never** commit the real `FCT-IPsec.reg` export: it contains the tunnel's PSK, encrypted. The repository only contains the template.
 - **Never** commit a `.intunewin` package: it embeds the real export. `*.intunewin` files and the `out/` folder are excluded by `.gitignore`.
 - **Private** repository.
+
+## License
+
+[MIT](LICENSE).
+
+This project is not affiliated with Fortinet or Microsoft. FortiClient, FortiGate, Microsoft Intune and Microsoft Entra ID are trademarks of their respective owners.

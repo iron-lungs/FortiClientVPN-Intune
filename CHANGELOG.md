@@ -1,12 +1,59 @@
 # Changelog
 
-Each version is published as it came out of the corresponding work iteration. The remarks in the **Analysis** sections are observations: they do not change the code of the version concerned.
+Each version matches one work iteration with Claude. It is published as it came out of that iteration, in one commit marked with a git tag. The remarks in the **Analysis** sections are observations: they do not change the code of the version concerned.
 
-File and folder names in the v1 to v4 entries are those of the time, in French (`Paquet/`, `POINTS-ATTENTION.md`, `Methode-A-Registre/`…): they were renamed in v5.
+A tag `vN` is the version of the package (scripts and documentation), not that of the VPN configuration deployed on the devices (`$ConfigVersion`): see [Changing the config later](docs/technical-guide.md#changing-the-config-later) in the technical guide.
+
+File and folder names in each entry are those of the time:
+- in French in the v1 to v4 entries (`Paquet/`, `POINTS-ATTENTION.md`, `Methode-A-Registre/`…), renamed in v5;
+- `DOCUMENTATION.md` and `PITFALLS.md` up to v6, merged into `docs/technical-guide.md` in v7.
+
+## Versions at a glance
+
+| Version | Summary |
+|---|---|
+| [v7] | Repository structure: a single technical guide in `docs/`, MIT license (scripts unchanged) |
+| [v6] | English only: French documents removed (scripts unchanged) |
+| [v5] | English version: bilingual documents, scripts commented in English (logic unchanged), files renamed |
+| [v4] | **Final version**: added POINTS-ATTENTION.md (now in the technical guide), 12 known pitfalls (scripts unchanged) |
+| [v3] | Documentation: Microsoft and Fortinet reference links (scripts unchanged) |
+| [v2] | Rewrite: a single package (registry), safeguards, FCConfig removed |
+| [v1] | Initial version: two methods (registry, FCConfig) |
+
+Each version links to its changes on GitHub (v1: to its files). Full evolution of the package, from the first version to the final one: [v1 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v4) (in French).
 
 ---
 
-## v6: English only
+## [v7]: Repository structure
+
+Documentation-only version: the scripts (`Package/` and `Detect.ps1`) are strictly identical to v6. The repository takes a standard structure: README, CHANGELOG and LICENSE at the root, the documentation in `docs/`.
+
+### Added
+- `LICENSE`: MIT license.
+- README: a "Requirements" section, and a "License" section with a notice that the project is not affiliated with Fortinet or Microsoft.
+- CHANGELOG: the "Versions at a glance" table, and in the title of each version a link to its changes on GitHub.
+
+### Changed
+- `DOCUMENTATION.md` and `PITFALLS.md` are merged into a single guide, `docs/technical-guide.md`: what the script changes, values to set, steps, exit codes, config changes, known pitfalls (still numbered 1 to 12), reference links. The text is unchanged, apart from the fixes below.
+- In the guide: a table of contents, a reminder at the start of the steps to read the known pitfalls before testing, and reference link subsections no longer numbered.
+- README: the version history table moves to the CHANGELOG, and the README only keeps the current version and a link. The note "Two notions of version not to be confused" moves to the guide, under "Changing the config later".
+
+### Fixed
+- Pitfall 3: `$TunnelName` must be identical in the 3 scripts, but `$ConfigVersion` only exists in `Install.ps1` and `Detect.ps1`, not in `Uninstall.ps1` (raised in the v4 analysis).
+- The reference links no longer refer to "the README" for the steps: they point to the "Steps" section of the guide (raised in the v3 analysis). Pitfall 11 now links to the "Changing the config later" procedure instead of "the README".
+
+### Removed
+- `DOCUMENTATION.md` and `PITFALLS.md`: their content is in the guide.
+- The tree at the top of the documentation: the README keeps it.
+
+### Analysis
+- ✅ No need to redeploy a v6 package already in place: the package does not change, and neither does `$ConfigVersion`.
+- ℹ️ Links to `DOCUMENTATION.md` or `PITFALLS.md` saved or shared elsewhere no longer work on `main`. They remain valid on the tags: `DOCUMENTATION.md` from `v1` to `v6`, `PITFALLS.md` in `v5` and `v6`.
+- ℹ️ The MIT license only has an effect if the repository is shared: it remains private.
+
+---
+
+## [v6]: English only
 
 Documentation-only version: the scripts (`Package/` and `Detect.ps1`) are strictly identical to v5. The repository is now in English only.
 
@@ -25,7 +72,7 @@ Documentation-only version: the scripts (`Package/` and `Detect.ps1`) are strict
 
 ---
 
-## v5: English version, bilingual repository
+## [v5]: English version, bilingual repository
 
 The script logic is strictly identical to v4: only the comments and the message texts are translated.
 
@@ -53,7 +100,7 @@ The script logic is strictly identical to v4: only the comments and the message 
 
 ---
 
-## v4: final version, pitfalls
+## [v4]: final version, pitfalls
 
 Documentation-only version: the scripts (`Paquet/` and `Detect.ps1`) are strictly identical to v2 and v3.
 
@@ -88,7 +135,7 @@ The final package is **simpler** (one method, 3 parameters, scripts 2 to 3 times
 
 ---
 
-## v3: reference links in the documentation
+## [v3]: reference links in the documentation
 
 Documentation-only version: the scripts (`Paquet/` and `Detect.ps1`) are strictly identical to v2.
 
@@ -115,7 +162,7 @@ Documentation-only version: the scripts (`Paquet/` and `Detect.ps1`) are strictl
 
 ---
 
-## v2: rewrite as a single package, with safeguards
+## [v2]: rewrite as a single package, with safeguards
 
 Complete simplification: a single method (registry import), much shorter scripts, and safeguards that stop everything before the slightest change if a parameter or the `.reg` looks suspicious.
 
@@ -160,7 +207,7 @@ Complete simplification: a single method (registry import), much shorter scripts
 
 ---
 
-## v1: initial version
+## [v1]: initial version
 
 First version of the package: deploying the IPsec SAML tunnel configuration of the free FortiClient VPN with Intune, without EMS.
 
@@ -182,3 +229,11 @@ First version of the package: deploying the IPsec SAML tunnel configuration of t
 - **Method B**: the `FCConfig.exe` return code is logged but not checked. Success relies only on the presence of the tunnel after the import. If the tunnel already existed, a failed import therefore goes unnoticed.
 - **Method B**: postponing the import when the VPN is connected relies on the "Up" state of a `*Fortinet*` adapter. The documentation rightly asks to validate this behavior on a test machine, otherwise Intune retries endlessly.
 - **Method A**: the old SSL profile is deleted *before* checking that the tunnel is present after the import. Method B does the opposite, which is safer. The risk remains low, as a successful `reg import` creates the key.
+
+[v7]: https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v6...v7
+[v6]: https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v5...v6
+[v5]: https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v4...v5
+[v4]: https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v3...v4
+[v3]: https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v2...v3
+[v2]: https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v2
+[v1]: https://github.com/iron-lungs/FortiClientVPN-Intune/tree/v1
