@@ -1,10 +1,27 @@
 # Changelog
 
-**English** · [Français](CHANGELOG.fr.md)
-
 Each version is published as it came out of the corresponding work iteration. The remarks in the **Analysis** sections are observations: they do not change the code of the version concerned.
 
 File and folder names in the v1 to v4 entries are those of the time, in French (`Paquet/`, `POINTS-ATTENTION.md`, `Methode-A-Registre/`…): they were renamed in v5.
+
+---
+
+## v6: English only
+
+Documentation-only version: the scripts (`Package/` and `Detect.ps1`) are strictly identical to v5. The repository is now in English only.
+
+### Removed
+- The French documents: `README.fr.md`, `CHANGELOG.fr.md`, `DOCUMENTATION.fr.md`, `PITFALLS.fr.md`.
+- The language switcher at the top of each document.
+- In the README, the "Languages" section and the `*.fr.md` line of the tree.
+
+### Changed
+- README: the version history now includes v6.
+
+### Analysis
+- ✅ No need to redeploy a v5 package already in place: the package does not change, and neither does `$ConfigVersion`.
+- ℹ️ The v5 maintenance rule (document pairs) no longer applies: each document now exists only once, in English.
+- ℹ️ The French versions remain readable in the history: tags `v1` to `v4` (original version, in French) and `v5` (French and English side by side).
 
 ---
 

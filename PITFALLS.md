@@ -1,7 +1,5 @@
 # Pitfalls: deploying the FortiClient VPN tunnel through Intune
 
-**English** · [Français](PITFALLS.fr.md)
-
 Each point follows the same structure: **the risk**, **the symptom** (what you observe), **how to avoid or check it**.
 Points are ranked from most to least likely.
 

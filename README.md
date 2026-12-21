@@ -1,7 +1,5 @@
 # Free FortiClient VPN: deploy the IPsec / SAML configuration with Intune
 
-**English** · [Français](README.fr.md)
-
 A **Microsoft Intune (Win32 app)** package that pushes a **standardized** VPN tunnel configuration to Windows devices where the **free FortiClient VPN** is already installed. There is no FortiClient EMS: the free version has no central management.
 
 ## Context
@@ -12,7 +10,7 @@ A **Microsoft Intune (Win32 app)** package that pushes a **standardized** VPN tu
 
 The package **does not install FortiClient**. It only pushes the tunnel definition.
 
-## Repository contents (v5)
+## Repository contents (v6)
 
 ```
 .
@@ -21,7 +19,6 @@ The package **does not install FortiClient**. It only pushes the tunnel definiti
 ├── DOCUMENTATION.md         <- full guide: what the script changes, values to set, steps,
 │                               exit codes, Microsoft and Fortinet reference links
 ├── PITFALLS.md              <- read before testing: 12 known pitfalls, symptoms and checks
-├── *.fr.md                  <- French version of each document
 ├── Package/                 <- this folder becomes the .intunewin
 │   ├── Install.ps1
 │   ├── Uninstall.ps1
@@ -48,6 +45,7 @@ Each version matches one work iteration with Claude. It is published in one comm
 | `v3` | Documentation: Microsoft and Fortinet reference links (scripts unchanged) | [changes v2 → v3](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v2...v3) |
 | `v4` | **Final version**: added POINTS-ATTENTION.md (now PITFALLS), 12 known pitfalls (scripts unchanged) | [changes v3 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v3...v4) |
 | `v5` | English version: bilingual documents, scripts commented in English (logic unchanged), files renamed | [changes v4 → v5](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v4...v5) |
+| `v6` | English only: French documents removed (scripts unchanged) | [changes v5 → v6](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v5...v6) |
 
 Full evolution of the package, from the first version to the final one: [v1 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v4) (in French: the English version starts at v5).
 
@@ -56,12 +54,6 @@ The details and analysis of each version are in [CHANGELOG.md](CHANGELOG.md).
 > **Two notions of "version" not to be confused**
 > - **Repository tag `vN`**: the iteration of the package (scripts and documentation).
 > - **`$ConfigVersion` in the scripts**: the version of the *VPN configuration* deployed on the devices, read by the Intune detection. You change it when you publish a new export of the tunnel.
-
-## Languages
-
-- Every document exists in English (`X.md`) and in French (`X.fr.md`).
-- The scripts exist only once, commented in English.
-- Maintenance rule: any change to a document is made in both files of the pair, in the same commit.
 
 ## Security
 
