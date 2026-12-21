@@ -4,6 +4,41 @@ Chaque version est publiée telle qu'elle est sortie de l'itération de travail 
 
 ---
 
+## v4 : version finale, points d'attention
+
+Version documentaire : les scripts (`Paquet/` et `Detect.ps1`) sont strictement identiques aux versions v2 et v3.
+
+### Ajouté
+- **`POINTS-ATTENTION.md`** : 12 pièges connus, classés du plus probable au moins probable. Chacun est présenté en trois temps : **le risque**, **le symptôme** observé et **comment l'éviter ou le vérifier**.
+  1. Le piège 32 bits / 64 bits : redirection silencieuse vers `WOW6432Node`, ce qui protège le paquet, test PsExec en SYSTEM et en 32 bits.
+  2. La PSK exportée qui ne fonctionne pas sur un autre poste.
+  3. Des paramètres différents entre les scripts, qui provoquent l'erreur Intune `0x87D1041C` et une réinstallation en boucle.
+  4. Le `.reg` réenregistré dans un autre encodage que l'UTF-16 de regedit.
+  5. Des données du compte de test présentes dans l'export.
+  6. Des versions de FortiClient différentes sur le parc.
+  7. La console FortiClient ouverte pendant l'import.
+  8. Les protections du poste : EDR, AppLocker, WDAC (mode de langage restreint, PsExec bloqué).
+  9. Le délai d'application par Intune (environ une heure).
+  10. Une affectation « Désinstaller » faite par erreur, qui coupe le VPN.
+  11. Un changement côté FortiGate (PSK, adresse, IKE), qui impose un nouvel export et une nouvelle `ConfigVersion`.
+  12. Le chemin de l'ancien profil SSL, non vérifié.
+
+### Modifié
+- `DOCUMENTATION.md` : l'arborescence ajoute `POINTS-ATTENTION.md` (« à lire avant le test »). Le reste du contenu est inchangé.
+
+### Analyse
+- ✅ **Couvre la plupart des risques relevés en v2** : l'absence de plan B pour la PSK (§2), la version de FortiClient assurée par la seule règle Intune (§6, sous forme de rappel), et le chemin SSL (§12).
+- ⚠️ **§3, petite incohérence** : le texte dit que `$TunnelName` **et** `$ConfigVersion` doivent avoir la même valeur dans `Install.ps1`, `Uninstall.ps1` et `Detect.ps1`. Or `Uninstall.ps1` ne contient que `$TunnelName`. La règle exacte, déjà juste dans `DOCUMENTATION.md`, est la suivante : `$TunnelName` dans les 3 scripts, `$ConfigVersion` dans Install et Detect.
+- ℹ️ **§1** : la relance en 64 bits par `sysnative` n'existe que dans `Install.ps1` et `Uninstall.ps1`. Pour `Detect.ps1`, la protection vient de `Registry64` et du réglage Intune « exécuter en 32 bits : Non ».
+- ℹ️ **§2** : la « méthode d'import XML avec la PSK en clair » à préparer en cas d'échec correspond à la méthode B (FCConfig) de la v1. Elle reste consultable dans l'historique (tag `v1`, dossier `Methode-B-FCConfig/`).
+- ℹ️ Un avertissement de la v1 n'est pas revenu : **les secrets contenus dans le `.intunewin`**, c'est-à-dire la PSK de l'export, qui imposent de limiter les droits d'administration Intune sur cette app. Le README du repo le rappelle pour git, pas pour Intune.
+- ℹ️ L'ordre « suppression du profil SSL avant le contrôle du tunnel », relevé en v2, n'est pas mentionné. Le risque reste faible.
+
+### Bilan v1 → v4
+Le paquet final est **plus simple** (une méthode, 3 paramètres, scripts 2 à 3 fois plus courts), **plus sûr** (garde-fous avant toute modification) et **mieux documenté** (étapes, liens officiels, pièges connus). En contrepartie, il **abandonne la méthode FCConfig** : si la PSK exportée ne fonctionne pas sur d'autres postes, la v1 reste la base à reprendre.
+
+---
+
 ## v3 : liens de référence dans la documentation
 
 Version purement documentaire : les scripts (`Paquet/` et `Detect.ps1`) sont strictement identiques à la v2.

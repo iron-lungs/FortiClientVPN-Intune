@@ -6,7 +6,8 @@ FortiClientVPN-Intune/
 │   ├── Install.ps1
 │   ├── Uninstall.ps1
 │   └── FCT-IPsec.reg    <- MODÈLE : à remplacer par ton export
-└── Detect.ps1           <- chargé à part dans Intune (règle de détection)
+├── Detect.ps1           <- chargé à part dans Intune (règle de détection)
+└── POINTS-ATTENTION.md  <- à lire avant le test : pièges connus et vérifications
 ```
 
 ## Ce que le script modifie, et rien d'autre
