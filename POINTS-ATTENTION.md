@@ -5,7 +5,7 @@ Points classés du plus probable au moins probable.
 
 ---
 
-## 1. ⚠️ Le piège 32 bits / 64 bits (le plus sournois)
+## 1. ⚠️ Le piège 32 bits / 64 bits
 
 ### Le risque
 Un Windows 64 bits a **deux vues du registre** :
