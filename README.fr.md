@@ -1,5 +1,7 @@
 # FortiClient VPN (gratuit) : déployer la configuration IPsec / SAML avec Intune
 
+[English](README.md) · **Français**
+
 Paquet **Microsoft Intune (app Win32)** qui pousse une configuration de tunnel VPN **standardisée** vers les postes Windows où **FortiClient VPN gratuit** est déjà installé. Il n'y a pas de FortiClient EMS : la version gratuite n'a pas de gestion centralisée.
 
 ## Contexte
@@ -10,7 +12,7 @@ Paquet **Microsoft Intune (app Win32)** qui pousse une configuration de tunnel V
 
 Le paquet **n'installe pas FortiClient**. Il ne pousse que la définition du tunnel.
 
-## Contenu du repo (v4, version finale)
+## Contenu du repo (v5)
 
 ```
 .
@@ -19,6 +21,7 @@ Le paquet **n'installe pas FortiClient**. Il ne pousse que la définition du tun
 ├── DOCUMENTATION.fr.md      <- guide complet : ce que le script modifie, valeurs à renseigner, étapes,
 │                               codes de sortie, liens de référence Microsoft et Fortinet
 ├── PITFALLS.fr.md           <- à lire avant le test : 12 pièges connus, symptômes et vérifications
+├── *.md (sans .fr)          <- version anglaise de chaque document
 ├── Package/                 <- ce dossier devient le .intunewin
 │   ├── Install.ps1
 │   ├── Uninstall.ps1
@@ -43,15 +46,22 @@ Chaque version correspond à une itération de travail avec Claude. Elle est pub
 | `v1` | Version initiale : deux méthodes (registre, FCConfig) | [fichiers](https://github.com/iron-lungs/FortiClientVPN-Intune/tree/v1) |
 | `v2` | Réécriture : un seul paquet (registre), garde-fous, FCConfig retiré | [modifications v1 → v2](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v2) |
 | `v3` | Documentation : liens de référence Microsoft et Fortinet (scripts inchangés) | [modifications v2 → v3](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v2...v3) |
-| `v4` | **Version finale** : ajout de POINTS-ATTENTION.md, 12 pièges connus (scripts inchangés) | [modifications v3 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v3...v4) |
+| `v4` | **Version finale** : ajout de POINTS-ATTENTION.md (aujourd'hui PITFALLS), 12 pièges connus (scripts inchangés) | [modifications v3 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v3...v4) |
+| `v5` | Version anglaise : documents bilingues, scripts commentés en anglais (logique inchangée), fichiers renommés | [modifications v4 → v5](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v4...v5) |
 
-Évolution complète, de la première à la dernière version : [v1 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v4).
+Évolution complète du paquet, de la première version à la version finale : [v1 → v4](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v4) (en français : la version anglaise commence en v5).
 
 Le détail et l'analyse de chaque version sont dans [CHANGELOG.fr.md](CHANGELOG.fr.md).
 
 > **Deux notions de « version » à ne pas confondre**
 > - **Tag `vN` du repo** : l'itération du paquet (scripts et documentation).
 > - **`$ConfigVersion` dans les scripts** : la version de la *configuration VPN* déployée sur les postes, lue par la détection Intune. On la change quand on publie un nouvel export du tunnel.
+
+## Langues
+
+- Chaque document existe en anglais (`X.md`) et en français (`X.fr.md`).
+- Les scripts n'existent qu'une fois, commentés en anglais.
+- Règle de maintenance : toute modification d'un document se fait dans les deux fichiers de la paire, dans le même commit.
 
 ## Sécurité
 

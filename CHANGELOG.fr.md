@@ -1,6 +1,38 @@
 # Changelog
 
+[English](CHANGELOG.md) · **Français**
+
 Chaque version est publiée telle qu'elle est sortie de l'itération de travail correspondante. Les remarques de la rubrique **Analyse** sont des observations : elles ne modifient pas le code de la version concernée.
+
+Les noms de fichiers et de dossiers des entrées v1 à v4 sont ceux de l'époque (`Paquet/`, `POINTS-ATTENTION.md`, `Methode-A-Registre/`…) : ils ont été renommés en v5.
+
+---
+
+## v5 : version anglaise, repo bilingue
+
+La logique des scripts est strictement identique à la v4 : seuls les commentaires et les textes des messages sont traduits.
+
+### Renommé
+- `Paquet/` → `Package/`.
+- `POINTS-ATTENTION.md` → `PITFALLS.fr.md` (français), avec sa version anglaise `PITFALLS.md`.
+- `README.md`, `CHANGELOG.md`, `DOCUMENTATION.md` : les versions françaises deviennent `README.fr.md`, `CHANGELOG.fr.md` et `DOCUMENTATION.fr.md`. Les fichiers sans suffixe sont désormais en anglais.
+
+### Ajouté
+- Documentation anglaise : `README.md`, `CHANGELOG.md`, `DOCUMENTATION.md`, `PITFALLS.md`. Ce sont des traductions fidèles des fichiers français : mêmes sections, mêmes liens, aucune modification de fond.
+- Un sélecteur de langue en tête de chaque document.
+- Dans le README, une section « Langues » avec la règle de maintenance des paires de documents.
+
+### Modifié
+- `Package/Install.ps1` et `Package/Uninstall.ps1` : commentaires et messages de log traduits en anglais, ligne à ligne. Le code ne change pas : mêmes lignes, mêmes variables, mêmes codes de sortie.
+- `Package/FCT-IPsec.reg` : commentaire du modèle traduit (`<NomDuTunnel>` devient `<TunnelName>`).
+- `Detect.ps1` : inchangé, il était déjà en anglais.
+- Documents français : chemins et liens mis à jour (`Package/`, `*.fr.md`) et sélecteur de langue ajouté. Le contenu est inchangé par ailleurs, en dehors du commit de relecture `c0025d0` (titre du piège 1 raccourci).
+
+### Analyse
+- ✅ Pas besoin de redéployer un paquet v4 déjà en place : le paquet se comporte exactement comme en v4, et `$ConfigVersion` ne change pas.
+- ⚠️ Le log `FortiClientVPN-Config.log` contient désormais des messages en anglais (`Tunnel '…' in place`, `reg import failed`…). Si une recherche ou une règle de supervision s'appuie sur les messages français, il faut l'adapter, ou mieux, s'appuyer sur les codes de sortie, qui ne changent pas.
+- ℹ️ Règle de maintenance : chaque document existe en paire, `X.md` (anglais) et `X.fr.md` (français). Toute modification se fait dans les deux fichiers, dans le même commit. Les scripts n'existent qu'une fois.
+- ℹ️ La traduction est fidèle : les défauts connus de la documentation (PITFALLS §3, renvois au « README » dans DOCUMENTATION) sont conservés tels quels dans les deux langues.
 
 ---
 

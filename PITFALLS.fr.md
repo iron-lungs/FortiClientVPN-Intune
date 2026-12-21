@@ -1,5 +1,7 @@
 # Points d'attention : déploiement du tunnel FortiClient VPN via Intune
 
+[English](PITFALLS.md) · **Français**
+
 Chaque point suit la même structure : **le risque**, **le symptôme** (ce qu'on observe), **comment l'éviter ou le vérifier**.
 Points classés du plus probable au moins probable.
 

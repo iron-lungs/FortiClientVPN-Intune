@@ -1,5 +1,7 @@
 # FortiClient VPN gratuit : pousser le tunnel IPsec avec Intune (sans EMS)
 
+[English](DOCUMENTATION.md) · **Français**
+
 ```
 FortiClientVPN-Intune/
 ├── Package/             <- ce dossier devient le .intunewin
