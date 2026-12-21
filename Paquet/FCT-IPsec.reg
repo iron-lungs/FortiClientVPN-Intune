@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; FICHIER MODELE - A REMPLACER par l'export regedit de :
+;   HKEY_LOCAL_MACHINE\SOFTWARE\Fortinet\FortiClient\IPSec\Tunnels\<NomDuTunnel>
+; Tant qu'il n'est pas remplace, Install.ps1 s'arrete (code 12) sans rien modifier.

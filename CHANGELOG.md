@@ -4,6 +4,51 @@ Chaque version est publiée telle qu'elle est sortie de l'itération de travail 
 
 ---
 
+## v2 : réécriture en un seul paquet, avec garde-fous
+
+Simplification complète : une seule méthode (import registre), des scripts beaucoup plus courts, et des garde-fous qui bloquent tout avant la moindre modification si un paramètre ou le `.reg` est suspect.
+
+### Structure
+| v1 | v2 |
+|---|---|
+| `Methode-A-Registre/Install.ps1` (136 lignes) | `Paquet/Install.ps1` (45 lignes) |
+| `Methode-A-Registre/Uninstall.ps1` (40 lignes) | `Paquet/Uninstall.ps1` (13 lignes) |
+| `Methode-A-Registre/FCT-IPsec.reg` | `Paquet/FCT-IPsec.reg` |
+| `Detection/Detect.ps1` (28 lignes) | `Detect.ps1` (14 lignes) |
+| `Methode-B-FCConfig/` | **supprimé** |
+| `DOCUMENTATION.md` (152 lignes) | `DOCUMENTATION.md` (63 lignes, réécrit) |
+
+### Ajouté
+- **Garde-fou sur les noms** : `$TunnelName` vide ou contenant `\` → arrêt (code 12) dans `Install.ps1` **et** `Uninstall.ps1`. Même contrôle du `\` sur `$OldSslName`.
+- **Garde-fou sur le `.reg`** : toutes les clés `[...]` du fichier doivent être la clé du tunnel ou ses sous-clés. Une autre clé ou une ligne de suppression `[-HKEY_...]` → arrêt (code 12) avant l'import.
+- En-tête de `Install.ps1` qui liste les **seules** clés touchées par le script, repris dans la doc (« Ce que le script modifie, et rien d'autre »).
+
+### Modifié
+- **Ancien profil SSL** : `$OldSslTunnelKeys` (liste de chemins complets) est remplacé par `$OldSslName`, un simple nom. Le chemin `HKLM\SOFTWARE\Fortinet\FortiClient\Sslvpn\Tunnels\<nom>` est désormais écrit dans le script.
+- **Marqueur** : `HKLM\SOFTWARE\CLIENT\FortiClientVPN` (paramètre `$MarkerKey`) devient la clé fixe `HKLM\SOFTWARE\FortiClientVPN-Intune`. Il ne contient plus que `ConfigVersion` : `Method`, `TunnelName` et `InstalledUtc` sont retirés.
+- **Paramètres** : il ne reste que 3 valeurs, `$TunnelName`, `$OldSslName` et `$ConfigVersion`. Dans `Detect.ps1`, `$ExpectedVersion` est renommé `$ConfigVersion`.
+- **Relance en 64 bits** : la relance se fait maintenant si `C:\Windows\sysnative\...\powershell.exe` existe (ce chemin n'est visible que d'un processus 32 bits). Les variables `PROCESSOR_ARCHITEW6432` et `FCT_RELAUNCHED` ne servent plus.
+- **Documentation** réécrite en 4 étapes : export, test local, paquet, app Win32. Commandes d'installation et de désinstallation sans `-NonInteractive`.
+- **Modèle `.reg`** : commentaire raccourci, qui précise que l'installation s'arrête en code 12 tant que le modèle n'est pas remplacé.
+
+### Supprimé
+- **Méthode B (FCConfig)** en entier : `$ConfPassword`, fermeture de la console FortiClient, report de l'import si le VPN est connecté.
+- **Contrôle de version de FortiClient dans le script** : seule la règle « Configuration requise » d'Intune (FortiClient.exe ≥ 7.2.4) l'assure désormais.
+- **Codes de sortie** 11 (version trop ancienne), 15 (FCConfig introuvable) et 1618 (VPN connecté).
+- **Log de la désinstallation** : `Uninstall.ps1` n'écrit plus dans `FortiClientVPN-Config.log`.
+- **Dans la doc** : la section « Points de vigilance » (pas de support Fortinet sur le client gratuit, dernière version gratuite 7.4.3, secrets présents dans le `.intunewin`, fonctions réservées à EMS), l'alternative de détection par règle Registre, et les champs « Comportement de redémarrage » et « Codes de retour ».
+
+### Analyse
+- ✅ **Corrige deux points relevés en v1** : le `.reg` est maintenant contrôlé sur *tout* son contenu, et `Uninstall.ps1` ne peut plus viser toute la clé `Tunnels` avec un nom vide.
+- ✅ La relance par `Test-Path sysnative` est correcte et ne peut pas boucler : un processus 64 bits ne voit pas `sysnative`.
+- ⚠️ **Plus de plan B** si la PSK exportée ne fonctionne pas sur un autre poste. Le seul filet reste le test sur 2 ou 3 postes de l'étape 2.
+- ⚠️ **Version de FortiClient** : elle n'est plus contrôlée que par la règle Intune. Si on oublie cette règle en créant l'app, le tunnel est poussé sur des FortiClient trop anciens pour SAML sur IPsec.
+- ⚠️ **Ordre des opérations** (hérité de la méthode A de v1) : l'ancien profil SSL est supprimé *avant* de vérifier que le tunnel est présent après l'import. Le risque est faible, car un `reg import` réussi crée la clé.
+- ℹ️ Si `FCT-IPsec.reg` est absent du paquet, le script s'arrête bien en code 12, mais le message parle d'un tunnel absent du `.reg`, pas d'un fichier introuvable.
+- ℹ️ Les avertissements de la v1 sur la version gratuite (support, 7.4.3, secrets dans le paquet) ne figurent plus dans la documentation.
+
+---
+
 ## v1 : version initiale
 
 Première version du paquet : déployer la configuration du tunnel IPsec SAML du FortiClient VPN gratuit avec Intune, sans EMS.

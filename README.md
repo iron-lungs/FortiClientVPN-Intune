@@ -10,31 +10,27 @@ Paquet **Microsoft Intune (app Win32)** qui pousse une configuration de tunnel V
 
 Le paquet **n'installe pas FortiClient**. Il ne pousse que la définition du tunnel.
 
-## Contenu du repo (v1)
+## Contenu du repo (v2)
 
 ```
 .
 ├── README.md                <- cette présentation
 ├── CHANGELOG.md             <- détail et analyse des modifications, version par version
-├── DOCUMENTATION.md         <- guide complet : préparation, test, paquet, Intune, codes de sortie
-├── Methode-A-Registre/      <- méthode recommandée : import du .reg exporté
+├── DOCUMENTATION.md         <- guide complet : ce que le script modifie, valeurs à renseigner, étapes, codes de sortie
+├── Paquet/                  <- ce dossier devient le .intunewin
 │   ├── Install.ps1
 │   ├── Uninstall.ps1
 │   └── FCT-IPsec.reg        <- MODÈLE : à remplacer par ton export
-├── Methode-B-FCConfig/      <- plan B : import via FCConfig.exe si la PSK ne passe pas
-│   ├── Install.ps1
-│   └── Uninstall.ps1
-└── Detection/
-    └── Detect.ps1           <- script de détection, chargé à part dans Intune
+└── Detect.ps1               <- script de détection, chargé à part dans Intune
 ```
 
 ## Démarrage rapide
 
 1. Lis **[DOCUMENTATION.md](DOCUMENTATION.md)** : c'est le guide d'utilisation complet du paquet.
-2. Renseigne les paramètres en tête des scripts (`$TunnelName`, `$MarkerKey`, `$ConfigVersion`…). Ils doivent être identiques dans Install, Uninstall et Detect.
-3. Remplace le modèle `FCT-IPsec.reg` par l'export du tunnel fait sur le poste de référence.
-4. Teste en local en SYSTEM et en PowerShell 32 bits, comme le fait l'agent Intune.
-5. Crée le `.intunewin` avec `IntuneWinAppUtil.exe`, puis l'app Win32 dans Intune, affectée en **Obligatoire** à un groupe d'appareils pilote.
+2. Renseigne les 3 valeurs en tête des scripts : `$TunnelName` (dans Install, Uninstall et Detect), `$OldSslName` (dans Install), `$ConfigVersion` (dans Install et Detect).
+3. Remplace le modèle `Paquet/FCT-IPsec.reg` par l'export regedit du tunnel fait sur le poste de référence.
+4. Teste en local en SYSTEM et en PowerShell 32 bits, comme le fait l'agent Intune, puis vérifie la connexion SAML sur 2 ou 3 autres postes.
+5. Crée le `.intunewin` à partir de `Paquet/` avec `IntuneWinAppUtil.exe`, puis l'app Win32 dans Intune, affectée en **Obligatoire** à un groupe d'appareils pilote.
 
 ## Historique des versions
 
@@ -43,6 +39,7 @@ Chaque version correspond à une itération de travail avec Claude. Elle est pub
 | Tag | Résumé | Voir |
 |---|---|---|
 | `v1` | Version initiale : deux méthodes (registre, FCConfig) | [fichiers](https://github.com/iron-lungs/FortiClientVPN-Intune/tree/v1) |
+| `v2` | Réécriture : un seul paquet (registre), garde-fous, FCConfig retiré | [modifications v1 → v2](https://github.com/iron-lungs/FortiClientVPN-Intune/compare/v1...v2) |
 
 Le détail et l'analyse de chaque version sont dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -53,5 +50,5 @@ Le détail et l'analyse de chaque version sont dans [CHANGELOG.md](CHANGELOG.md)
 ## Sécurité
 
 - Ne committe **jamais** l'export réel `FCT-IPsec.reg` : il contient la PSK du tunnel, chiffrée. Le repo ne contient que le modèle.
-- Ne committe **jamais** de mot de passe FCConfig réel (`$ConfPassword`), ni de paquet `.intunewin`. Les fichiers `*.intunewin` et le dossier `out/` sont exclus par `.gitignore`.
+- Ne committe **jamais** de paquet `.intunewin` : il embarque l'export réel. Les fichiers `*.intunewin` et le dossier `out/` sont exclus par `.gitignore`.
 - Repo **privé**.
