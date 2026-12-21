@@ -1,0 +1,10 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================================
+; FICHIER MODELE - A REMPLACER
+; Sur le poste de reference (tunnel IPsec SAML fonctionnel), dans regedit :
+;   HKEY_LOCAL_MACHINE\SOFTWARE\Fortinet\FortiClient\IPSec\Tunnels\<NomDuTunnel>
+;   clic droit > Exporter > enregistrer sous FCT-IPsec.reg (remplace ce fichier)
+; Install.ps1 refuse de s'executer tant que ce fichier ne contient pas
+; la cle "IPSec\Tunnels\<TunnelName>]" correspondant au parametre $TunnelName.
+; ============================================================================
